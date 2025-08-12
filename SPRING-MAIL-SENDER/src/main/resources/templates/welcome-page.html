@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You for Registering</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #f7f7f7;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      background-color: #FF5A5F;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .content {
+      padding: 30px 20px;
+      text-align: center;
+      color: #484848;
+    }
+    .content h2 {
+      font-size: 24px;
+      margin-top: 0;
+    }
+    .content p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background-color: #FF5A5F;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      padding: 20px;
+    }
+    @media only screen and (max-width: 600px) {
+      .container {
+        margin: 10px;
+      }
+      .content h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Welcome to <span th:text="${username}"></h1>
+    </div>
+    <div class="content">
+      <h2>Thank You for Registering!</h2>
+      <p>We’re excited to have you on board. Get ready to explore amazing features and a fantastic experience, just like Airbnb does for travelers!</p>
+      <a href="https://yourwebsite.com/login" class="button">Get Started</a>
+    </div>
+    <div class="footer">
+      © 2025 YourWebsite. All rights reserved.<br>
+      You received this email because you registered at our website.
+    </div>
+  </div>
+</body>
+</html>
