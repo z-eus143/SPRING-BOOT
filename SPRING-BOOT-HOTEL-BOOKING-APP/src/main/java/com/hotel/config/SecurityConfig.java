@@ -7,34 +7,39 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
-	private final UserDetailsService userDetailsService; // implements UserDetailsService
+	private final UserDetailsService userDetailsService;
 
 	public SecurityConfig(UserDetailsService userDetailsService) {
 		this.userDetailsService = userDetailsService;
 	}
 
-	// Security filter chain configuration
+	@Bean
+	public BCryptPasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder();
+	}
+
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.csrf(csrf -> csrf.disable()) // Disable CSRF only if using stateless APIs; keep enabled for forms
-				.authorizeHttpRequests(auth -> auth.requestMatchers("/admin/**").hasRole("ADMIN")
-						.requestMatchers("/user/**").hasAnyRole("USER", "ADMIN").requestMatchers("/register", "/login")
-						.permitAll().anyRequest().authenticated())
+		http.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth.requestMatchers("/api/hotels/**", "/api/rooms/**").hasRole("ADMIN")
+						.requestMatchers("/api/bookings/**").hasAnyRole("USER")
+						.requestMatchers("/api/auth/**", "/contact", "/help").permitAll().anyRequest().authenticated())
 				.formLogin(form -> form.permitAll()).logout(logout -> logout.permitAll())
-				.userDetailsService(userDetailsService); // Hooking custom UserDetailsService
+				.userDetailsService(userDetailsService);
 
 		return http.build();
 	}
 
-	// Authentication Manager Bean
 	@Bean
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+		System.out.println("authenticationManager");
 		return config.getAuthenticationManager();
 	}
 }

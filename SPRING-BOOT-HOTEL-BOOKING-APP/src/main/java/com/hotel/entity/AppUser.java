@@ -1,5 +1,10 @@
 package com.hotel.entity;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +25,28 @@ public class AppUser {
 	private String password;
 	@Column(nullable = false)
 	private String role;
+	@CreationTimestamp
+	@Column(updatable = false)
+	private LocalDateTime createdDate;
+
+	@UpdateTimestamp
+	private LocalDateTime updateDate;
+
+	public LocalDateTime getCreatedDate() {
+		return createdDate;
+	}
+
+	public void setCreatedDate(LocalDateTime createdDate) {
+		this.createdDate = createdDate;
+	}
+
+	public LocalDateTime getUpdateDate() {
+		return updateDate;
+	}
+
+	public void setUpdateDate(LocalDateTime updateDate) {
+		this.updateDate = updateDate;
+	}
 
 	public Integer getUid() {
 		return uid;
