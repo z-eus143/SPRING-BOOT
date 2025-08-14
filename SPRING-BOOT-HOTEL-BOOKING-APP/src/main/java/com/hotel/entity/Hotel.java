@@ -16,7 +16,7 @@ public class Hotel {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long hid;
+	private Long id;
 
 	private String name;
 	private String location;
@@ -29,12 +29,12 @@ public class Hotel {
 	@UpdateTimestamp
 	private LocalDateTime updateDate;
 
-	public Long getHid() {
-		return hid;
+	public Long getId() {
+		return id;
 	}
 
-	public void setHid(Long hid) {
-		this.hid = hid;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
 	public String getName() {

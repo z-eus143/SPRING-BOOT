@@ -18,7 +18,7 @@ public class Booking {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long bid;
+	private Long id;
 
 	@ManyToOne
 	private AppUser user;
@@ -41,12 +41,12 @@ public class Booking {
 	@UpdateTimestamp
 	private LocalDateTime updateDate;
 
-	public Long getBid() {
-		return bid;
+	public Long getId() {
+		return id;
 	}
 
-	public void setBid(Long bid) {
-		this.bid = bid;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
 	public AppUser getUser() {

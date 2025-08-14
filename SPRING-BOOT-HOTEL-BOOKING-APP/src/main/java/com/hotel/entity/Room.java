@@ -17,7 +17,7 @@ public class Room {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long rid;
+	private Long id;
 
 	@ManyToOne
 	private Hotel hotel;
@@ -33,12 +33,12 @@ public class Room {
 	@UpdateTimestamp
 	private LocalDateTime updateDate;
 
-	public Long getRid() {
-		return rid;
+	public Long getId() {
+		return id;
 	}
 
-	public void setRid(Long rid) {
-		this.rid = rid;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
 	public Hotel getHotel() {

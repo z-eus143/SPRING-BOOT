@@ -10,4 +10,6 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
 
 	List<Hotel> findByNameContainingAllIgnoreCase(String name);
 
+	List<Hotel> findByLocationOrNameContainingAllIgnoreCase(String nameOrLocation, String nameOrLocation2);
+
 }

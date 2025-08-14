@@ -18,7 +18,7 @@ public class AppUser {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer uid;
+	private Integer id;
 	@Column(nullable = false, unique = true)
 	private String username;
 	@Column(nullable = false)
@@ -48,12 +48,12 @@ public class AppUser {
 		this.updateDate = updateDate;
 	}
 
-	public Integer getUid() {
-		return uid;
+	public Integer getId() {
+		return id;
 	}
 
-	public void setUid(Integer uid) {
-		this.uid = uid;
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
 	public String getUsername() {
